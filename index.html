@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raaas Bistro — CP, New Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --cream:   #F5EFE4;
+      --ivory:   #FAF6EE;
+      --spice:   #B85C2A;
+      --ember:   #D4773A;
+      --deep:    #1A130C;
+      --charcoal:#2C2118;
+      --gold:    #C9973A;
+      --sage:    #6B7B5E;
+      --dust:    #9C8A72;
+      --border:  rgba(184,92,42,0.18);
+
+      --fs-hero:   clamp(3.2rem, 9vw, 8.5rem);
+      --fs-sub:    clamp(1rem, 2.5vw, 1.35rem);
+      --fs-label:  0.72rem;
+      --fs-body:   1.05rem;
+      --radius:    2px;
+      --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── CUSTOM CURSOR ──────────────────────────────────────── */
+    #cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--spice);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.08s, width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s;
+      mix-blend-mode: multiply;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--spice);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s var(--ease), width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s;
+      opacity: 0.5;
+    }
+    body:hover #cursor { opacity: 1; }
+    a:hover ~ #cursor, button:hover ~ #cursor { width: 18px; height: 18px; background: var(--gold); }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--spice); border-radius: 2px; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 4vw;
+      mix-blend-mode: multiply;
+      transition: background 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(245,239,228,0.94);
+      backdrop-filter: blur(12px);
+      padding: 1rem 4vw;
+      mix-blend-mode: normal;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--deep);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--spice); }
+    .nav-links {
+      display: flex; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: var(--fs-label);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--spice);
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve {
+      font-size: var(--fs-label);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--spice);
+      color: var(--ivory);
+      border: none;
+      padding: 0.65rem 1.6rem;
+      cursor: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-reserve:hover { background: var(--ember); transform: translateY(-1px); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left panel — text */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12vh 6vw 8vh 8vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s var(--ease) forwards;
+    }
+    .hero-eyebrow span {
+      font-size: var(--fs-label);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--spice);
+    }
+    .eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--spice);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: var(--fs-hero);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--deep);
+      opacity: 0;
+      animation: fadeUp 1s 0.5s var(--ease) forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--spice);
+    }
+
+    .hero-divider {
+      width: 60px; height: 1px;
+      background: var(--dust);
+      margin: 2.5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s var(--ease) forwards;
+    }
+
+    .hero-desc {
+      max-width: 38ch;
+      color: var(--dust);
+      font-size: 1rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s var(--ease) forwards;
+    }
+
+    .hero-ctas {
+      display: flex; align-items: center; gap: 2rem;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s var(--ease) forwards;
+    }
+    .btn-primary {
+      background: var(--spice);
+      color: var(--ivory);
+      font-size: var(--fs-label);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      border: none;
+      cursor: none;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(184,92,42,0.22);
+    }
+    .btn-primary:hover {
+      background: var(--ember);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(184,92,42,0.32);
+    }
+    .btn-ghost {
+      font-size: var(--fs-label);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--deep);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .btn-ghost svg { transition: transform 0.3s var(--ease); }
+    .btn-ghost:hover svg { transform: translateX(5px); }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 10vh; left: 8vw;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.5s var(--ease) forwards;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--sage);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .hero-badge span {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* Right panel — visual */
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeIn 1.2s 0.2s var(--ease) forwards;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2C1A0E 0%, #5C3218 35%, #B85C2A 65%, #E8A96A 100%);
+      z-index: 1;
+    }
+    /* Moroccan-style geometric overlay */
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+      z-index: 2;
+    }
+    .hero-visual-inner {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem;
+    }
+    /* SVG pattern behind content */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0.08;
+    }
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    .hero-quote-attr {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.5);
+    }
+
+    /* Floating card on hero */
+    .hero-float-card {
+      position: absolute;
+      top: 50%;
+      left: -60px;
+      transform: translateY(-50%);
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem;
+      width: 140px;
+      text-align: center;
+      z-index: 10;
+      box-shadow: 0 20px 60px rgba(26,19,12,0.18);
+      opacity: 0;
+      animation: slideRight 0.9s 1.4s var(--ease) forwards;
+    }
+    .hero-float-card .big-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--spice);
+      line-height: 1;
+    }
+    .hero-float-card p {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dust);
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 50vw; }
+      .hero-float-card { display: none; }
+      .hero-text { padding: 14vh 6vw 4vh; }
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────────── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--deep);
+      padding: 1.1rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 0 2.5rem;
+      white-space: nowrap;
+    }
+    .marquee-item span {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.55);
+    }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      background: var(--spice);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+      padding: 10vh 0;
+    }
+    .about-left {
+      padding: 6vw 5vw 6vw 8vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-label span {
+      font-size: var(--fs-label);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--spice);
+    }
+    .section-label-line {
+      width: 32px; height: 1px;
+      background: var(--spice);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 2rem;
+    }
+    .section-title em { font-style: italic; color: var(--spice); }
+    .about-body {
+      color: var(--dust);
+      font-size: 1rem;
+      line-height: 1.9;
+      max-width: 44ch;
+      margin-bottom: 2.5rem;
+    }
+    .about-stats {
+      display: flex; gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--spice);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    .about-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-main {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #3D1F0A 0%, #7A3C1A 40%, #C47040 80%, #E8C090 100%);
+    }
+    /* Decorative geometric SVG shapes */
+    .about-decoration {
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 280px; height: 280px;
+      border: 1px solid rgba(245,239,228,0.1);
+      transform: rotate(30deg);
+      z-index: 2;
+    }
+    .about-decoration::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(245,239,228,0.08);
+    }
+    .about-tag {
+      position: absolute;
+      top: 3rem; right: 3rem;
+      background: var(--ivory);
+      padding: 1.2rem 1.6rem;
+      border-left: 3px solid var(--spice);
+      z-index: 5;
+    }
+    .about-tag p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--deep);
+    }
+    .about-tag span {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; }
+      .about-right { min-height: 50vw; }
+    }
+
+    /* ─── MENU TEASER ────────────────────────────────────────── */
+    #menu {
+      background: var(--deep);
+      padding: 12vh 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    #menu::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%;
+      height: 100%;
+      background: radial-gradient(ellipse at right, rgba(184,92,42,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 6rem;
+    }
+    .menu-header-left .section-label span,
+    .menu-header-left .section-label-line { filter: brightness(1.4); }
+    .menu-header-left .section-title { color: var(--ivory); }
+    .menu-header-left .section-title em { color: var(--ember); }
+    .menu-view-all {
+      font-size: var(--fs-label);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dust);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.7rem;
+      transition: color 0.25s;
+    }
+    .menu-view-all:hover { color: var(--ember); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .menu-card {
+      position: relative;
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(245,239,228,0.06);
+      transition: border-color 0.3s, background 0.3s;
+      overflow: hidden;
+      cursor: none;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--spice);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .menu-card:hover::before { transform: scaleX(1); }
+    .menu-card:hover {
+      background: rgba(245,239,228,0.03);
+      border-color: rgba(245,239,228,0.12);
+    }
+    .menu-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: var(--spice);
+      letter-spacing: 0.12em;
+      margin-bottom: 1.5rem;
+    }
+    .menu-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .menu-card-desc {
+      font-size: 0.88rem;
+      color: rgba(245,239,228,0.45);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .menu-card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--ember);
+    }
+    .menu-card-tag {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border: 1px solid rgba(107,123,94,0.4);
+      padding: 0.3rem 0.6rem;
+    }
+
+    @media (max-width: 900px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    }
+
+    /* ─── EXPERIENCE ─────────────────────────────────────────── */
+    #experience {
+      padding: 12vh 8vw;
+      background: var(--cream);
+      position: relative;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 5rem;
+    }
+    .exp-card {
+      padding: 3.5rem 2.5rem;
+      background: var(--ivory);
+      position: relative;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .exp-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(26,19,12,0.1);
+    }
+    .exp-icon {
+      width: 48px; height: 48px;
+      margin-bottom: 2rem;
+      color: var(--spice);
+    }
+    .exp-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 1rem;
+    }
+    .exp-card p {
+      font-size: 0.9rem;
+      color: var(--dust);
+      line-height: 1.8;
+    }
+    .exp-card-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--spice);
+      transition: height 0.4s var(--ease);
+    }
+    .exp-card:hover .exp-card-accent { height: 100%; }
+
+    @media (max-width: 1000px) {
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .exp-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── GALLERY STRIP ──────────────────────────────────────── */
+    #gallery {
+      display: flex;
+      height: 60vh;
+      overflow: hidden;
+    }
+    .gallery-item {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      transition: flex 0.6s var(--ease);
+      cursor: none;
+    }
+    .gallery-item:hover { flex: 2.5; }
+    .gallery-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s var(--ease);
+    }
+    .gallery-item:hover .gallery-bg { transform: scale(1.04); }
+    .gallery-label {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--ivory);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .gallery-item:hover .gallery-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gallery color themes */
+    .g1 .gallery-bg { background: linear-gradient(155deg, #4A2010, #9B4A1E, #D4844E); }
+    .g2 .gallery-bg { background: linear-gradient(155deg, #1C2B1A, #3D5C30, #7A9B5C); }
+    .g3 .gallery-bg { background: linear-gradient(155deg, #2A1A08, #6B4020, #C08040); }
+    .g4 .gallery-bg { background: linear-gradient(155deg, #0C1A24, #2A4A5A, #5A8A9A); }
+    .g5 .gallery-bg { background: linear-gradient(155deg, #281015, #6A2030, #B85060); }
+
+    /* Pattern overlays for gallery */
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────── */
+    #testimonials {
+      padding: 12vh 8vw;
+      background: var(--ivory);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 5rem;
+    }
+    .testi-card {
+      padding: 3.5rem;
+      background: var(--cream);
+      position: relative;
+    }
+    .testi-quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      line-height: 0.8;
+      color: var(--spice);
+      opacity: 0.2;
+      position: absolute;
+      top: 1.5rem; left: 2rem;
+    }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 2rem;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--spice), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ivory);
+      font-weight: 600;
+    }
+    .testi-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--deep);
+    }
+    .testi-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .testi-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── RESERVATION ────────────────────────────────────────── */
+    #reservation {
+      background: var(--deep);
+      padding: 12vh 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    #reservation::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 0% 100%, rgba(184,92,42,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 0%, rgba(201,151,58,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Big decorative text */
+    .res-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      font-weight: 700;
+      color: rgba(245,239,228,0.025);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.02em;
+    }
+
+    .res-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .res-content .section-label { justify-content: center; }
+    .res-content .section-title { color: var(--ivory); text-align: center; }
+    .res-content .section-title em { color: var(--ember); }
+    .res-subtitle {
+      color: rgba(245,239,228,0.5);
+      font-size: 1rem;
+      margin: 1.5rem auto 4rem;
+      max-width: 40ch;
+    }
+
+    .res-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      margin-bottom: 1.5px;
+    }
+    .form-field {
+      position: relative;
+    }
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      background: rgba(245,239,228,0.05);
+      border: 1px solid rgba(245,239,228,0.1);
+      padding: 1.4rem 1.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ivory);
+      outline: none;
+      cursor: none;
+      transition: border-color 0.3s, background 0.3s;
+      -webkit-appearance: none;
+    }
+    .form-field input::placeholder { color: rgba(245,239,228,0.3); }
+    .form-field select { color: rgba(245,239,228,0.5); }
+    .form-field select option { background: var(--charcoal); color: var(--ivory); }
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: rgba(184,92,42,0.6);
+      background: rgba(245,239,228,0.08);
+    }
+    .form-field label {
+      position: absolute;
+      top: 0.4rem; left: 1.6rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.3);
+    }
+
+    .res-form-full {
+      grid-column: 1 / -1;
+    }
+
+    .res-submit {
+      width: 100%;
+      background: var(--spice);
+      color: var(--ivory);
+      border: none;
+      padding: 1.4rem 2rem;
+      font-size: var(--fs-label);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.25s, transform 0.2s;
+      margin-top: 1.5px;
+    }
+    .res-submit:hover { background: var(--ember); transform: translateY(-1px); }
+
+    .res-note {
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.25);
+    }
+
+    @media (max-width: 600px) {
+      .res-form { grid-template-columns: 1fr; }
+    }
+
+    /* ─── INFO BAR ───────────────────────────────────────────── */
+    #info {
+      background: var(--cream);
+      padding: 6vh 8vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border-top: 1px solid var(--border);
+    }
+    .info-block {
+      padding: 3rem 2.5rem;
+    }
+    .info-block h4 {
+      font-size: var(--fs-label);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--spice);
+      margin-bottom: 1.2rem;
+    }
+    .info-block p, .info-block address {
+      font-style: normal;
+      color: var(--dust);
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+    .info-block strong { color: var(--deep); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      #info { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      padding: 5vh 8vw 3vh;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,239,228,0.07);
+      margin-bottom: 2.5rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--ivory);
+      letter-spacing: 0.06em;
+    }
+    .footer-logo span { color: var(--ember); }
+    .footer-social {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(245,239,228,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,239,228,0.5);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .footer-social a:hover {
+      border-color: var(--spice);
+      color: var(--ivory);
+      background: rgba(184,92,42,0.15);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.2);
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(245,239,228,0.3);
+    }
+
+    @media (max-width: 600px) {
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateY(-50%) translateX(-20px); }
+      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+    @keyframes rotateSlowly {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── DECORATIVE DIVIDER ─────────────────────────────────── */
+    .ornament {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--border);
+      font-size: 1.4rem;
+      letter-spacing: 0.5em;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      display: inline-block;
+      width: 80px; height: 1px;
+      background: var(--border);
+      vertical-align: middle;
+      margin: 0 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ═══ NAV ══════════════════════════════════════════════════ -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">Raaa<span>s</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#reservation">Reserve</a></li>
+    </ul>
+    <button class="nav-reserve" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">
+      Book a Table
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span>Est. 2024 · Connaught Place, Delhi</span>
+      </div>
+
+      <h1 class="hero-title">
+        Where<br/>
+        <em>Tradition</em><br/>
+        Breathes<br/>
+        Again
+      </h1>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-desc">
+        A slow-dining bistro rooted in forgotten Indian flavour memories — reimagined for those who seek more than a meal.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">
+          Reserve Tonight
+        </button>
+        <a href="#menu" class="btn-ghost">
+          Explore Menu
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 9H15M15 9L9 3M15 9L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Now accepting reservations</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- SVG Geometric Pattern -->
+      <svg class="hero-pattern" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="hexPat" x="0" y="0" width="60" height="70" patternUnits="userSpaceOnUse">
+            <polygon points="30,0 60,17.5 60,52.5 30,70 0,52.5 0,17.5" fill="none" stroke="white" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hexPat)"/>
+        <!-- Large decorative circle -->
+        <circle cx="300" cy="400" r="220" fill="none" stroke="white" stroke-width="0.5" opacity="0.6"/>
+        <circle cx="300" cy="400" r="180" fill="none" stroke="white" stroke-width="0.3" opacity="0.4"/>
+        <!-- Cross motif -->
+        <line x1="80" y1="400" x2="520" y2="400" stroke="white" stroke-width="0.4" opacity="0.3"/>
+        <line x1="300" y1="140" x2="300" y2="660" stroke="white" stroke-width="0.4" opacity="0.3"/>
+      </svg>
+
+      <div class="hero-visual-inner">
+        <blockquote class="hero-quote">
+          "Food is a memory<br/>you can taste."
+        </blockquote>
+        <p class="hero-quote-attr">— Chef Rohan Arora, Founder</p>
+      </div>
+
+      <!-- Floating stat card -->
+      <div class="hero-float-card">
+        <div class="big-num">47</div>
+        <p>Signature Dishes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══════════════════════════════════════════════ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- Duplicated for seamless loop -->
+      <div class="marquee-item"><span>Slow Dining</span><div class="marquee-dot"></div><span>Heritage Recipes</span><div class="marquee-dot"></div><span>Connaught Place</span><div class="marquee-dot"></div><span>Natural Wines</span><div class="marquee-dot"></div><span>Artisan Coffee</span><div class="marquee-dot"></div><span>Seasonal Menu</span><div class="marquee-dot"></div><span>Private Dining</span><div class="marquee-dot"></div><span>Live Music Fridays</span><div class="marquee-dot"></div></div>
+      <div class="marquee-item"><span>Slow Dining</span><div class="marquee-dot"></div><span>Heritage Recipes</span><div class="marquee-dot"></div><span>Connaught Place</span><div class="marquee-dot"></div><span>Natural Wines</span><div class="marquee-dot"></div><span>Artisan Coffee</span><div class="marquee-dot"></div><span>Seasonal Menu</span><div class="marquee-dot"></div><span>Private Dining</span><div class="marquee-dot"></div><span>Live Music Fridays</span><div class="marquee-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT ═════════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="about-left">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span>Our Story</span>
+      </div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Born from a <em>grandmother's</em> kitchen
+      </h2>
+      <p class="about-body reveal reveal-delay-2">
+        Raaas Bistro is not just a restaurant — it is an act of remembrance. Founded by Chef Rohan Arora and his partner Priya Mehta, every dish on our menu traces its roots to hand-written recipe cards, spice boxes passed down for generations, and flavours that Delhi's fast-food age nearly erased.
+      </p>
+      <p class="about-body reveal reveal-delay-3">
+        Tucked inside a restored 1940s colonial building in the heart of CP, we believe that the best meals are never rushed. Come for the food. Stay for the feeling.
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div class="stat">
+          <span class="stat-num">47+</span>
+          <span class="stat-label">Original Recipes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">12</span>
+          <span class="stat-label">State Cuisines</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.9</span>
+          <span class="stat-label">Avg Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="about-img-main">
+        <!-- Decorative interior illustration via SVG -->
+        <svg viewBox="0 0 600 700" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;">
+          <!-- Arched window -->
+          <rect x="180" y="80" width="240" height="300" rx="120" fill="rgba(255,255,255,0.04)"/>
+          <rect x="200" y="100" width="200" height="260" rx="100" fill="rgba(255,255,255,0.04)"/>
+          <!-- Table silhouette -->
+          <ellipse cx="300" cy="560" rx="140" ry="30" fill="rgba(0,0,0,0.2)"/>
+          <rect x="240" y="440" width="120" height="120" rx="8" fill="rgba(255,255,255,0.06)"/>
+          <!-- Candle -->
+          <rect x="292" y="390" width="16" height="60" rx="8" fill="rgba(255,255,255,0.15)"/>
+          <ellipse cx="300" cy="385" rx="12" ry="8" fill="rgba(255,220,100,0.4)"/>
+          <!-- Lamp overhead -->
+          <path d="M300 50 L300 200" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <path d="M240 200 Q300 260 360 200" fill="rgba(255,220,100,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <!-- Wall detail lines -->
+          <line x1="60" y1="300" x2="160" y2="300" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="440" y1="300" x2="540" y2="300" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <!-- Floor tiles pattern -->
+          <pattern id="tiles" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <line x1="0" y1="0" x2="40" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+          </pattern>
+          <rect x="0" y="580" width="600" height="120" fill="url(#tiles)"/>
+        </svg>
+      </div>
+      <div class="about-decoration"></div>
+      <div class="about-tag">
+        <p>"Every dish tells a story of 200 miles."</p>
+        <span>— Priya Mehta, Co-Founder</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MENU TEASER ═══════════════════════════════════════════ -->
+  <section id="menu">
+    <div class="menu-header">
+      <div class="menu-header-left">
+        <div class="section-label reveal">
+          <div class="section-label-line"></div>
+          <span>Our Menu</span>
+        </div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Plates that carry <em>memory</em>
+        </h2>
+      </div>
+      <a href="#reservation" class="menu-view-all reveal">
+        Full Menu →
+      </a>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-card-num">01</div>
+        <div class="menu-card-tag">Chef's Pick</div>
+        <h3 class="menu-card-title">Raaas Dal Tasting</h3>
+        <p class="menu-card-desc">A flight of three heirloom dal preparations — Rajasthani Panchmel, Awadhi Masoor, and a smoked Urad — served with hand-pressed kulcha.</p>
+        <div class="menu-card-price">₹ 680</div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-1">
+        <div class="menu-card-num">02</div>
+        <div class="menu-card-tag">Seasonal</div>
+        <h3 class="menu-card-title">Kashmiri Rogan Josh Risotto</h3>
+        <p class="menu-card-desc">Slow-braised lamb shoulder folded into saffron-touched kheer rice, finished with crispy shallots and a walnut gremolata.</p>
+        <div class="menu-card-price">₹ 980</div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <div class="menu-card-num">03</div>
+        <h3 class="menu-card-title">Coconut &amp; Pandanus Panna Cotta</h3>
+        <p class="menu-card-desc">A Kerala-inspired dessert with fresh coconut milk, kewra essence, jaggery caramel, and a turmeric sesame praline.</p>
+        <div class="menu-card-price">₹ 420</div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-1">
+        <div class="menu-card-num">04</div>
+        <div class="menu-card-tag">Vegan</div>
+        <h3 class="menu-card-title">Garden of the East Mezze</h3>
+        <p class="menu-card-desc">Moringa hummus, charred corn chaat, raw mango achaar, jackfruit kebabs, and Ragi crisps — a plant-forward journey across the subcontinent.</p>
+        <div class="menu-card-price">₹ 760</div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-2">
+        <div class="menu-card-num">05</div>
+        <h3 class="menu-card-title">Nilgiri Cold Brew Cocktail</h3>
+        <p class="menu-card-desc">24-hour Nilgiri cold brew stirred with cardamom-infused rum, black salted honey, and a hibiscus float. Non-alcoholic version available.</p>
+        <div class="menu-card-price">₹ 340</div>
+      </div>
+
+      <div class="menu-card reveal reveal-delay-3">
+        <div class="menu-card-num">06</div>
+        <div class="menu-card-tag">New</div>
+        <h3 class="menu-card-title">Tasting Menu — The Journey</h3>
+        <p class="menu-card-desc">Seven courses tracing the spice routes of old India. Three hours. One table. Prepared and served by Chef Rohan himself. Evenings only.</p>
+        <div class="menu-card-price">₹ 3,200 / person</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EXPERIENCE ════════════════════════════════════════════ -->
+  <section id="experience">
+    <div class="section-label reveal" style="justify-content:center;">
+      <div class="section-label-line"></div>
+      <span>The Raaas Experience</span>
+      <div class="section-label-line"></div>
+    </div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center; max-width:20ch; margin: 0 auto;">
+      More than a <em>meal</em> — an evening
+    </h2>
+
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-card-accent"></div>
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z"/>
+          <path d="M24 12v12l8 4"/>
+        </svg>
+        <h3>Slow Dining</h3>
+        <p>No turn-overs. No rush. Every table is yours for the evening. We believe a great meal deserves time — and silence when needed.</p>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-card-accent"></div>
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 38s4-8 16-8 16 8 16 8"/>
+          <circle cx="24" cy="18" r="8"/>
+          <path d="M32 10c4 2 6 6 6 10"/>
+        </svg>
+        <h3>Private Alcoves</h3>
+        <p>Seven intimate alcoves designed for small gatherings, set against handcrafted jali screens and warm amber lighting. Perfect for a cherished evening.</p>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-card-accent"></div>
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 36V18l12-10 12 10v18H12z"/>
+          <path d="M20 36V26h8v10"/>
+          <path d="M8 36h32"/>
+        </svg>
+        <h3>Heritage Interiors</h3>
+        <p>Restored 1940s CP architecture meets curated Indian craft. Original mosaic floors, hand-plastered walls in haldi and terracotta, and live plants from Himachal.</p>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-3">
+        <div class="exp-card-accent"></div>
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M24 8 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/>
+        </svg>
+        <h3>Live Evenings</h3>
+        <p>Friday and Saturday evenings feature intimate live sets — classical Indian fusion, semi-acoustic folk, and experimental ragas from emerging Delhi artists.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY STRIP ═════════════════════════════════════════ -->
+  <div id="gallery">
+    <div class="gallery-item g1">
+      <div class="gallery-bg">
+        <svg viewBox="0 0 300 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <circle cx="150" cy="300" r="180" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="150" cy="300" r="120" fill="rgba(255,255,255,0.04)"/>
+          <line x1="0" y1="300" x2="300" y2="300" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="150" y1="0" x2="150" y2="600" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <!-- Spice jar silhouette -->
+          <rect x="115" y="200" width="70" height="100" rx="6" fill="rgba(255,255,255,0.1)"/>
+          <ellipse cx="150" cy="200" rx="35" ry="14" fill="rgba(255,255,255,0.12)"/>
+          <rect x="130" y="180" width="40" height="22" rx="4" fill="rgba(255,255,255,0.08)"/>
+        </svg>
+      </div>
+      <span class="gallery-label">The Spice Vault</span>
+    </div>
+
+    <div class="gallery-item g2">
+      <div class="gallery-bg">
+        <svg viewBox="0 0 300 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <pattern id="leaf" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <ellipse cx="20" cy="20" rx="12" ry="18" fill="rgba(255,255,255,0.04)" transform="rotate(30 20 20)"/>
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#leaf)"/>
+          <!-- Herb garden plate -->
+          <ellipse cx="150" cy="350" rx="80" ry="25" fill="rgba(255,255,255,0.08)"/>
+          <ellipse cx="150" cy="342" rx="65" ry="20" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </div>
+      <span class="gallery-label">Garden Harvest</span>
+    </div>
+
+    <div class="gallery-item g3">
+      <div class="gallery-bg">
+        <svg viewBox="0 0 300 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <!-- Overhead table view -->
+          <ellipse cx="150" cy="320" rx="110" ry="50" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <circle cx="150" cy="300" r="40" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <circle cx="90" cy="340" r="25" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="210" cy="340" r="25" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <rect x="120" y="140" width="60" height="80" rx="30" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </div>
+      <span class="gallery-label">Table for Two</span>
+    </div>
+
+    <div class="gallery-item g4">
+      <div class="gallery-bg">
+        <svg viewBox="0 0 300 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <!-- Cocktail glass silhouette -->
+          <path d="M100 180 L150 320 L100 320" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none"/>
+          <path d="M200 180 L150 320 L200 320" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none"/>
+          <line x1="130" y1="320" x2="170" y2="320" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <line x1="150" y1="320" x2="150" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <ellipse cx="150" cy="400" rx="40" ry="8" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/>
+          <!-- Stars -->
+          <circle cx="80" cy="100" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="220" cy="130" r="1.5" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="60" cy="200" r="1" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+      </div>
+      <span class="gallery-label">The Bar</span>
+    </div>
+
+    <div class="gallery-item g5">
+      <div class="gallery-bg">
+        <svg viewBox="0 0 300 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <!-- Stage / performance -->
+          <rect x="50" y="350" width="200" height="8" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <ellipse cx="150" cy="354" rx="100" ry="30" fill="rgba(255,220,100,0.06)"/>
+          <!-- Performer silhouette -->
+          <circle cx="150" cy="290" r="22" fill="rgba(255,255,255,0.1)"/>
+          <path d="M132 330 Q150 360 168 330" fill="rgba(255,255,255,0.08)"/>
+          <!-- Mic stand -->
+          <line x1="150" y1="312" x2="150" y2="350" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <path d="M138 300 Q150 310 162 300" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <span class="gallery-label">Friday Sessions</span>
+    </div>
+  </div>
+
+  <!-- ═══ TESTIMONIALS ══════════════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="section-label reveal" style="justify-content:center;">
+      <div class="section-label-line"></div>
+      <span>Voices</span>
+      <div class="section-label-line"></div>
+    </div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center; max-width:22ch; margin: 0 auto;">
+      What our guests are <em>saying</em>
+    </h2>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Walking into Raaas is like stepping into someone's grandmother's home, except everything is impossibly refined. The Dal Tasting alone is worth a trip from across the city.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <p class="testi-name">Ananya Mishra</p>
+            <p class="testi-role">Food Journalist · The Delhi Tribune</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The tasting menu is the best three hours I've spent in Delhi. Chef Rohan cooks with an emotion you rarely encounter. This city needed this place desperately.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">VK</div>
+          <div>
+            <p class="testi-name">Vikram Kapoor</p>
+            <p class="testi-role">Restaurateur & Culinary Blogger</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">I took a first date here. We're getting married in April. I think Raaas had something to do with it. The alcoves, the music, the food — it all conspires beautifully.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RS</div>
+          <div>
+            <p class="testi-name">Rohit Sharma</p>
+            <p class="testi-role">Regular Guest</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">As someone who grew up in Lucknow, the Awadhi dishes here feel authentic in a way I haven't experienced outside my own home. The Rogan Josh Risotto is a masterpiece of cultural fusion.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NS</div>
+          <div>
+            <p class="testi-name">Nandita Srivastava</p>
+            <p class="testi-role">Architect & Food Enthusiast</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESERVATION ═══════════════════════════════════════════ -->
+  <section id="reservation">
+    <div class="res-bg-text">Reserve</div>
+    <div class="res-content">
+      <div class="section-label reveal" style="justify-content:center;">
+        <div class="section-label-line"></div>
+        <span>Reservations</span>
+        <div class="section-label-line"></div>
+      </div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Claim your <em>evening</em>
+      </h2>
+      <p class="res-subtitle reveal reveal-delay-2">
+        Tables fill up fast — especially on weekends. Book in advance to avoid disappointment.
+      </p>
+
+      <div class="res-form reveal reveal-delay-2">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" style="padding-top: 2rem;" />
+        </div>
+        <div class="form-field">
+          <label>Phone / Email</label>
+          <input type="text" placeholder="Contact details" style="padding-top: 2rem;" />
+        </div>
+        <div class="form-field">
+          <label>Date</label>
+          <input type="date" style="padding-top: 2rem; color: rgba(245,239,228,0.5);" />
+        </div>
+        <div class="form-field">
+          <label>Time Preference</label>
+          <select style="padding-top: 2rem;">
+            <option value="">Select time</option>
+            <option>7:00 PM — First Seating</option>
+            <option>7:30 PM</option>
+            <option>8:00 PM</option>
+            <option>8:30 PM</option>
+            <option>9:00 PM — Late Seating</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Guests</label>
+          <select style="padding-top: 2rem;">
+            <option value="">Number of guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5–6 Guests</option>
+            <option>Private Dining (7+)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Occasion</label>
+          <select style="padding-top: 2rem;">
+            <option value="">Select occasion</option>
+            <option>Regular Dinner</option>
+            <option>Birthday Celebration</option>
+            <option>Anniversary</option>
+            <option>Business Dinner</option>
+            <option>Proposal</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field res-form-full">
+          <label>Special Requests</label>
+          <input type="text" placeholder="Dietary requirements, seating preferences, or anything else..." style="padding-top: 2rem;" />
+        </div>
+      </div>
+      <button class="res-submit reveal reveal-delay-3">
+        Confirm Reservation
+      </button>
+      <p class="res-note reveal">Reservations confirmed via WhatsApp within 30 minutes · +91 98100 47230</p>
+    </div>
+  </section>
+
+  <!-- ═══ INFO ═══════════════════════════════════════════════════ -->
+  <section id="info">
+    <div class="info-block reveal">
+      <h4>Location</h4>
+      <address>
+        <strong>Raaas Bistro</strong><br/>
+        B-47, Inner Circle<br/>
+        Connaught Place<br/>
+        New Delhi — 110 001<br/><br/>
+        Near Rajiv Chowk Metro (Gate 7)
+      </address>
+    </div>
+
+    <div class="info-block reveal reveal-delay-1">
+      <h4>Hours</h4>
+      <p>
+        <strong>Tue — Thu</strong>&nbsp;&nbsp;&nbsp;12:00 PM – 11:00 PM<br/>
+        <strong>Fri — Sat</strong>&nbsp;&nbsp;&nbsp;&nbsp;12:00 PM – 1:00 AM<br/>
+        <strong>Sunday</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11:00 AM – 10:00 PM<br/>
+        <strong>Monday</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Closed<br/><br/>
+        Kitchen closes 1 hour before
+      </p>
+    </div>
+
+    <div class="info-block reveal reveal-delay-2">
+      <h4>Contact</h4>
+      <p>
+        <strong>Reservations</strong><br/>
+        +91 98100 47230<br/>
+        hello@raaasbistro.in<br/><br/>
+        <strong>Private Events</strong><br/>
+        events@raaasbistro.in<br/><br/>
+        <strong>Press &amp; Collaborations</strong><br/>
+        press@raaasbistro.in
+      </p>
+    </div>
+  </section>
+
+  <!-- Ornamental divider -->
+  <div class="ornament" style="background:var(--ivory);">✦</div>
+
+  <!-- ═══ FOOTER ═════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-logo">Raaa<span>s</span> Bistro</div>
+      <div class="footer-social">
+        <a href="#" title="Instagram">IG</a>
+        <a href="#" title="Twitter">TW</a>
+        <a href="#" title="Facebook">FB</a>
+        <a href="#" title="YouTube">YT</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Raaas Bistro Pvt. Ltd. · All Rights Reserved</p>
+      <p class="footer-tagline">"Some flavours never forgot the way home."</p>
+    </div>
+  </footer>
+
+  <!-- ═══ JS ═════════════════════════════════════════════════════ -->
+  <script>
+    // ── Custom Cursor ──────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, .menu-card, .gallery-item, .exp-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width  = '20px';
+        cursor.style.height = '20px';
+        cursor.style.background = 'var(--gold)';
+        ring.style.width  = '56px';
+        ring.style.height = '56px';
+        ring.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width  = '10px';
+        cursor.style.height = '10px';
+        cursor.style.background = 'var(--spice)';
+        ring.style.width  = '36px';
+        ring.style.height = '36px';
+        ring.style.opacity = '0.5';
+      });
+    });
+
+    // ── Navbar Scroll ──────────────────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Scroll Reveal ──────────────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Parallax Hero Visual ───────────────────────────────────
+    const heroVisual = document.querySelector('.hero-visual');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < window.innerHeight) {
+        heroVisual.style.transform = `translateY(${window.scrollY * 0.18}px)`;
+      }
+    });
+
+    // ── Count Up Animation for Stats ──────────────────────────
+    function countUp(el, target, suffix = '') {
+      let start = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { start = target; clearInterval(timer); }
+        el.textContent = (Number.isInteger(target) ? Math.floor(start) : start.toFixed(1)) + suffix;
+      }, 20);
+    }
+
+    const statsObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = entry.target.querySelectorAll('.stat-num');
+          nums.forEach(num => {
+            const raw = num.textContent.trim();
+            if (raw.includes('.')) countUp(num, parseFloat(raw));
+            else if (raw.includes('+')) countUp(num, parseInt(raw), '+');
+            else countUp(num, parseInt(raw));
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsBlock = document.querySelector('.about-stats');
+    if (statsBlock) statsObserver.observe(statsBlock);
+
+    // ── Reservation form submit ────────────────────────────────
+    document.querySelector('.res-submit').addEventListener('click', function () {
+      this.textContent = '✦  Reservation Request Sent  ✦';
+      this.style.background = 'var(--sage)';
+      this.style.letterSpacing = '0.2em';
+      setTimeout(() => {
+        this.textContent = 'Confirm Reservation';
+        this.style.background = '';
+        this.style.letterSpacing = '';
+      }, 3500);
+    });
+
+    // ── Mobile touch cursor hide ───────────────────────────────
+    if ('ontouchstart' in window) {
+      cursor.style.display = 'none';
+      ring.style.display   = 'none';
+      document.body.style.cursor = 'auto';
+    }
+  </script>
+</body>
+</html>
